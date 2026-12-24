@@ -1,0 +1,21 @@
+{
+  "schema_version": "2025-06-18",
+  "mcp": {
+    "endpoint": "https://text.ionity.co.za/api/mcp",
+    "transport": "streamable-http",
+    "method": "POST",
+    "manifest": "https://text.ionity.co.za/ionity.mcp.json"
+  },
+  "brand": "Ionity Global",
+  "policy_id": "986aed",
+  "version": "0.5",
+  "spec": "https://text.ionity.co.za/ionity.schema.json",
+  "font": "https://text.ionity.co.za/assets/fonts/SPLITZ-v0.5.ttf",
+  "tools": [
+    "ionity_segments",
+    "ionity_encode",
+    "ionity_decode",
+    "ionity_cycle",
+    "ionity_spec"
+  ]
+}

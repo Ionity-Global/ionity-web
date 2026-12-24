@@ -1,0 +1,39 @@
+╔══════════════════════════════════════════════════════════════╗
+║   IONITY GLOBAL — SPLITZ v0.4 Unified Alphanumeric Pack     ║
+║   Host Standard: https://text.ionity.co.za                  ║
+╚══════════════════════════════════════════════════════════════╝
+
+RULES:
+  1. 1-9 are the 9 segments of a complete 10 (10 wraps back to 1).
+  2. Zero (|=|) is the absolute floor — NO negative values exist.
+  3. Alphanumeric letters & numbers are UNIFIED on the 1-9 cycle
+     (e.g. 3 is reversed E =|, 7 is -/, 8 is |X|, 0 is |=|).
+  4. Curves are NEVER broken; splits occur ONLY at contact points.
+
+UNIFIED 1-9 CYCLIC ALPHANUMERIC TABLE:
+--------------------------------------
+  Segment 1 :  A  J  S  1
+  Segment 2 :  B  K  T  2
+  Segment 3 :  C  L  U  3
+  Segment 4 :  D  M  V  4
+  Segment 5 :  E  N  W  5
+  Segment 6 :  F  O  X  6
+  Segment 7 :  G  P  Y  7
+  Segment 8 :  H  Q  Z  8
+  Segment 9 :  I  R  9
+  Origin  0 :  0 (|=|)  [floor — nothing below 0]
+
+TEXT-STENCIL DIALECT:
+---------------------
+A -> /-\     B -> |3      C -> C       D -> |)      E -> |=      F -> |~    
+G -> C¬      H -> |-|     I -> '|'     J -> ._|     K -> |<      L -> |_    
+M -> |\/|    N -> |\|     O -> ()      P -> |°      Q -> (),     R -> |>,   
+S -> Cɔ      T -> -|-     U -> |_|     V -> \/      W -> |/\|    X -> ,\'   
+Y -> V|      Z -> -/-     0 -> ()      1 -> '|      2 -> ~_      3 -> =|    
+4 -> |+|     5 -> 5       6 -> /ɔ      7 -> -/      8 -> -X_     9 -> c/    
+
+POWERS / EXPONENTS:   ⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁺ ⁿ
+CREATIVE ANSI OPS:    × ÷ ± ≠ ≤ ≥ « » ∞ ∆ ° • ·
+ANSI BOX & SHADING:   ─ │ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼ █ ░ ▒ ▓
+PUA COMPOSITES:       U+E060 (\/²)   U+E061 (>²)   U+E062 (^∞)
+PUA ASCII MIRROR:     U+E000 .. U+E05E (ASCII 0x20..0x7E)
