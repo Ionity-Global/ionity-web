@@ -1,0 +1,73 @@
+{
+  "name": "ionity-splitz-text",
+  "title": "Ionity Global — SPLITZ Unified Alphanumeric & 5-Set Segment MCP",
+  "description": "Hosted MCP tool definitions for the Ionity Global SPLITZ text protocol (POLICY-986aed). Encode/decode segment coordinates (pending values shown as ?, e.g. \"?,?\"), Text-Stencil ANSI dialect, PUA Unicode, and unified 1-9 cyclic values.",
+  "version": "0.5.0",
+  "homepage": "https://text.ionity.co.za/",
+  "brand": "Ionity Global",
+  "policy_id": "986aed",
+  "transport": "streamable-http",
+  "endpoint": "https://text.ionity.co.za/api/mcp",
+  "manifest": "https://text.ionity.co.za/ionity.mcp.json",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://text.ionity.co.za/api/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://text.ionity.co.za/mcp"
+    }
+  ],
+  "tools": [
+    {
+      "name": "ionity_segments",
+      "description": "Encode or decode SPLITZ segment coordinates (group,number). Pending stroke weights use ? (e.g. A=?,?, B=?,?). Examples: D=4,1, I=4,2, ALPHA=1,1.2,3.1,4.3,2.1,1.",
+      "endpoint": "https://text.ionity.co.za/api/segments",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": { "type": "string", "enum": ["encode", "decode"], "default": "encode" },
+          "text": { "type": "string", "description": "Plain text to encode, or segment-coordinate text to decode (e.g. 4,1.4,2.)" }
+        },
+        "required": ["text"]
+      }
+    },
+    {
+      "name": "ionity_encode",
+      "description": "Encode plain text into SPLITZ Text-Stencil ANSI dialect, PUA U+E000+, unified 1-9 cycle, and segment coordinates.",
+      "endpoint": "https://text.ionity.co.za/api/encode",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "text": { "type": "string" } },
+        "required": ["text"]
+      }
+    },
+    {
+      "name": "ionity_decode",
+      "description": "Decode SPLITZ Text-Stencil ANSI dialect, PUA Unicode, or segment coordinates back to plain text.",
+      "endpoint": "https://text.ionity.co.za/api/decode",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "text": { "type": "string" } },
+        "required": ["text"]
+      }
+    },
+    {
+      "name": "ionity_cycle",
+      "description": "Compute the unified 1-9 cyclic segment for text (10 completes back to 1; 0=() is the floor; no negatives).",
+      "endpoint": "https://text.ionity.co.za/api/cycle",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "text": { "type": "string" } },
+        "required": ["text"]
+      }
+    },
+    {
+      "name": "ionity_spec",
+      "description": "Return the Ionity Global SPLITZ v0.5 specification, 5-set partition, stroke weights, glyph tokens, font URL and policy details.",
+      "endpoint": "https://text.ionity.co.za/ionity.schema.json",
+      "inputSchema": { "type": "object", "properties": {} }
+    }
+  ]
+}

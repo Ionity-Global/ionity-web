@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ionity Global — SPLITZ v0.5 Unified Alphanumeric Test Environment</title>
+<style>
+  @font-face {
+    font-family: 'SPLITZ ANSI';
+    src: url('../packs/SPLITZ-v0.5.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  :root {
+    --bg: #0b0d12;
+    --panel: #131722;
+    --border: #232a3b;
+    --accent: #00f0b5;
+    --accent2: #58a6ff;
+    --text: #e8eef7;
+    --muted: #8492a6;
+    --glow: 0 0 14px rgba(0, 240, 181, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3 { margin: 0 0 10px 0; font-weight: 600; }
+  .splitz {
+    font-family: 'SPLITZ ANSI', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .title-main {
+    font-size: 38px;
+    color: var(--accent);
+    text-shadow: var(--glow);
+  }
+  .badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 4px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+  }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .card h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    background: #0a0c10;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+  }
+  textarea:focus { outline: 1px solid var(--accent); }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .controls button, .chip {
+    background: #1a2130;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .controls button:hover, .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .preview-box {
+    background: #07090d;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px;
+    min-height: 110px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+
+  .out-row {
+    margin-top: 14px;
+  }
+  .out-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .out-code {
+    background: #07090d;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 15px;
+    color: #c8f7e8;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .chip.splitz {
+    font-family: 'SPLITZ ANSI', monospace;
+    font-size: 20px;
+    padding: 4px 10px;
+  }
+
+  .ansi-term {
+    background: #05070a;
+    border: 1px solid #1e2838;
+    border-radius: 6px;
+    padding: 16px;
+    font-family: 'SPLITZ ANSI', monospace;
+    font-size: 22px;
+    line-height: 1.25;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .c-cyan { color: #00f0b5; }
+  .c-blue { color: #58a6ff; }
+  .c-amber { color: #ffbe3b; }
+  .c-pink { color: #ff5ca8; }
+  .c-white { color: #f4f8ff; }
+
+  .glyph-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .gcell {
+    background: #0a0c10;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.12s, transform 0.12s;
+  }
+  .gcell:hover, .gcell.active {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .gcell .gchar {
+    font-family: 'SPLITZ ANSI', monospace;
+    font-size: 28px;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .gcell .gmeta {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .inspector {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #07090d;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .insp-big {
+    font-family: 'SPLITZ ANSI', monospace;
+    font-size: 92px;
+    line-height: 1;
+    color: var(--accent);
+    text-shadow: var(--glow);
+    min-width: 96px;
+    text-align: center;
+  }
+  .insp-info { font-size: 13px; color: var(--muted); }
+  .insp-info strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="title-main splitz">IONITY GLOBAL v0.5</div>
+    <div style="color:var(--muted); font-size:13px;">Unified 1-9 Alphanumeric Stencil Standard (10 &rarr; 1, Zero-Floor (), No Negatives) &bull; text.ionity.co.za</div>
+  </div>
+  <div style="display:flex; gap:10px; align-items:center;">
+    <span class="badge">FONT: SPLITZ-v0.5.ttf</span>
+    <span class="badge">HOST: text.ionity.co.za</span>
+  </div>
+</header>
+
+<div class="grid">
+  <!-- LEFT: LIVE PLAYGROUND -->
+  <div class="card">
+    <h2>1. Live Type, Translate &amp; 1-9 Unified Cycle</h2>
+    <textarea id="src" rows="3">IONITY GLOBAL v0.5: a S W U V X Q J T Y 0 6 8 9 %  <|^-^|></textarea>
+
+    <div class="controls">
+      <label>Size: <input id="sz" type="range" min="20" max="88" value="44" /> <span id="szv">44px</span></label>
+      <label>Theme:
+        <select id="theme" style="background:#1a2130;color:#fff;border:1px solid var(--border);padding:4px 8px;border-radius:4px;">
+          <option value="neon">Cyber Mint</option>
+          <option value="white">Crisp White</option>
+          <option value="amber">ANSI Amber</option>
+          <option value="pink">Synth Pink</option>
+        </select>
+      </label>
+      <label><input id="glow" type="checkbox" checked /> Glow</label>
+      <button onclick="insertSample('ABX 78 -> 8^2 = 64  A > B')">Sample: ABX 78</button>
+      <button onclick="insertSample('x⁰ x¹ x² x³ x⁴ x⁵ x⁶ x⁷ x⁸ x⁹ xⁿ')">Sample: Powers</button>
+    </div>
+
+    <div class="out-label"><span>SPLITZ Custom Font Render (Cut at Intersections)</span></div>
+    <div id="fontOut" class="preview-box splitz"></div>
+
+    <div class="out-row">
+      <div class="out-label">
+        <span>Text-Stencil ANSI Dialect (/-\ |3 ,\' -, |X| \/² >²)</span>
+        <button class="chip" onclick="copyEl('stencilOut')">Copy</button>
+      </div>
+      <div id="stencilOut" class="out-code"></div>
+    </div>
+
+    <div class="out-row">
+      <div class="out-label">
+        <span>Reverse Decode Test (Paste Text-Stencil &rarr; Plain)</span>
+      </div>
+      <input id="revIn" type="text" placeholder="e.g. /-\ |3 ,\'   -, |X|   \/² > >²" />
+      <div id="revOut" class="out-code" style="margin-top:6px; color:#ffbe3b;"></div>
+    </div>
+
+    <div class="out-row">
+      <div class="out-label"><span>Quick Insert: Powers, Creative Ops &amp; PUA Composites</span></div>
+      <div class="palette" id="quickPalette"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: ANSI TERMINAL PREVIEW -->
+  <div class="card">
+    <h2>2. Live ANSI Terminal Preview (SPLITZ Font)</h2>
+    <div id="ansiTerm" class="ansi-term"></div>
+    <div class="out-row">
+      <div class="out-label">
+        <span>POLICY-986aed — 5-Set (5-5-5-5-6) Segment Coordinates (pos,set.) &amp; Stroke Weights</span>
+        <button class="chip" onclick="copyEl('segOut')">Copy</button>
+      </div>
+      <div id="segOut" class="out-code" style="color:#00f0b5;"></div>
+      <input id="segRevIn" type="text" style="margin-top:6px;" value="4,1.4,2. 1,1.2,3.1,4.3,2.1,1." placeholder="Decode pos,set. e.g. 4,1.4,2." />
+      <div id="segRevOut" class="out-code" style="margin-top:6px; color:#ffbe3b;"></div>
+    </div>
+
+    <div class="out-row">
+      <div class="out-label">
+        <span>Unified 1-9 Alphanumeric Cycle (10 completes to 1 &bull; Zero-Floored &bull; No Negatives)</span>
+      </div>
+      <div id="cycleOut" class="out-code" style="color:#58a6ff;"></div>
+    </div>
+
+    <div class="out-row">
+      <div class="out-label">
+        <span>PUA Unicode Stream (U+E000..U+E05E)</span>
+        <button class="chip" onclick="copyEl('puaHex')">Copy Hex</button>
+      </div>
+      <div id="puaHex" class="out-code" style="font-size:12px; color:#8492a6;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM: GLYPH INSPECTOR -->
+<div class="card" style="margin-top:20px;">
+  <h2>3. Full Character Set &amp; Intersection-Split Inspector (Click Any Glyph)</h2>
+  <div class="inspector">
+    <div id="inspBig" class="insp-big">A</div>
+    <div id="inspInfo" class="insp-info"></div>
+  </div>
+  <div id="glyphGrid" class="glyph-grid"></div>
+</div>
+
+<script>
+const TEXT_STENCIL = {
+  "A":"/-\\", "B":"|3", "C":"C", "D":"|)", "E":"|=",
+  "F":"|~", "G":"C¬", "H":"|-|", "I":"'|'", "J":"._|",
+  "K":"|<", "L":"|_", "M":"|\\/|", "N":"|\\|", "O":"()",
+  "P":"|°", "Q":"(),", "R":"|>,", "S":"Cɔ", "T":"-|-",
+  "U":"|_|", "V":"\\/", "W":"|/\\|", "X":",\\'", "Y":"V|",
+  "Z":"-/-",
+  "0":"()", "1":"'|", "2":"~_", "3":"=|", "4":"|+|",
+  "5":"5", "6":"/ɔ", "7":"-/", "8":"-X_", "9":"c/",
+  "!":"'!", "?":"^?", ".":"·", ",":",", ":":":", ";":";",
+  "-":"-", "+":"+", "=":"=", "*":"*", "/":"/", "\\":"\\",
+  "^":"^", "<":"<", ">":">", "(":"(", ")":")", "[":"[", "]":"]",
+  "{":"{", "}":"}", "|":"|", "_":"_", "~":"~", "@":"@", "#":"#",
+  "$":"$", "%":"%", "&":"&"
+};
+
+const REV_MAP = {};
+for (const [k, v] of Object.entries(TEXT_STENCIL)) REV_MAP[v] = k;
+const REV_TOKENS = Object.entries(TEXT_STENCIL).sort((a,b) => b[1].length - a[1].length);
+
+function encodeStencil(s) {
+  return s.toUpperCase().split(' ').map(w =>
+    [...w].map(ch => TEXT_STENCIL[ch] ?? ch).join(' ')
+  ).join('   ');
+}
+
+function decodeStencil(s) {
+  return s.split('   ').map(w =>
+    w.split(' ').filter(Boolean).map(tok => {
+      if (REV_MAP[tok]) return REV_MAP[tok];
+      let out = '', i = 0;
+      while (i < tok.length) {
+        let hit = false;
+        for (const [ch, t] of REV_TOKENS) {
+          if (tok.startsWith(t, i)) { out += ch; i += t.length; hit = true; break; }
+        }
+        if (!hit) { out += tok[i++]; }
+      }
+      return out;
+    }).join('')
+  ).join(' ');
+}
+
+function toPuaHex(s) {
+  return [...s].slice(0, 48).map(ch => {
+    const cp = ch.codePointAt(0);
+    const pua = (cp >= 0x20 && cp <= 0x7E) ? (0xE000 + cp - 0x20) : cp;
+    return 'U+' + pua.toString(16).toUpperCase().padStart(4, '0');
+  }).join(' ');
+}
+
+const COLORS = {
+  neon:  { fg: '#00f0b5', glow: '0 0 14px rgba(0,240,181,0.45)' },
+  white: { fg: '#f4f8ff', glow: '0 0 12px rgba(244,248,255,0.35)' },
+  amber: { fg: '#ffbe3b', glow: '0 0 14px rgba(255,190,59,0.45)' },
+  pink:  { fg: '#ff5ca8', glow: '0 0 14px rgba(255,92,168,0.45)' },
+};
+
+function render() {
+  const txt = document.getElementById('src').value;
+  const sz = document.getElementById('sz').value;
+  const th = COLORS[document.getElementById('theme').value];
+  const gl = document.getElementById('glow').checked;
+
+  document.getElementById('szv').textContent = sz + 'px';
+  const fo = document.getElementById('fontOut');
+  fo.textContent = txt;
+  fo.style.fontSize = sz + 'px';
+  fo.style.color = th.fg;
+  fo.style.textShadow = gl ? th.glow : 'none';
+
+  document.getElementById('stencilOut').textContent = encodeStencil(txt);
+  document.getElementById('puaHex').textContent = toPuaHex(txt);
+
+  // Unified 1-9 Cyclic Computation (10 -> 1, zero floor, no negatives)
+  const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let rawSum = 0;
+  const parts = [];
+  for (const ch of txt.toUpperCase()) {
+    const ai = alpha.indexOf(ch);
+    if (ai >= 0) { const s = (ai % 9) + 1; rawSum += s; parts.push(`${ch}:${s}`); }
+    else if (ch >= '1' && ch <= '9') { const s = +ch; rawSum += s; parts.push(`${ch}:${s}`); }
+    else if (ch === '0') { parts.push('0:0'); }
+  }
+  const activeSeg = rawSum <= 0 ? 0 : ((rawSum - 1) % 9) + 1;
+  const cycles = rawSum <= 0 ? 0 : Math.floor(rawSum / 9);
+  document.getElementById('cycleOut').textContent =
+    `ACTIVE SEGMENT: ${activeSeg} (of 1..9; 10→1)  |  COMPLETED CYCLES: ${cycles}  |  SUM: ${rawSum}\n` +
+    parts.slice(0, 28).join('  ');
+
+  // POLICY-986aed 5-Set (5-5-5-5-6) Segment Coordinates & Stroke-Weight Sum
+  const SETS = ["ABCDE", "FGHIJ", "KLMNO", "PQRST", "UVWXYZ"];
+  const WEIGHTS = {A:3,B:2,C:2,D:2,E:4,F:3,G:2,H:3,I:3,J:3,K:3,L:2,M:4,N:3,O:2,P:3,Q:3,R:3,S:2,T:2,U:3,V:2,W:4,X:4,Y:3,Z:3};
+  let wSum = 0;
+  const wParts = [];
+  const segWords = txt.toUpperCase().split(' ').map(w => {
+    let out = '';
+    for (const ch of w) {
+      let found = false;
+      for (let s = 0; s < SETS.length; s++) {
+        const p = SETS[s].indexOf(ch);
+        if (p >= 0) {
+          out += `${p + 1},${s + 1}.`;
+          wSum += WEIGHTS[ch];
+          wParts.push(`${ch}(${WEIGHTS[ch]})`);
+          found = true;
+          break;
+        }
+      }
+      if (!found && ch >= '0' && ch <= '9') {
+        out += `0,${ch}.`;
+        wSum += +ch;
+        wParts.push(`${ch}(${ch})`);
+      }
+    }
+    return out;
+  }).filter(Boolean).join(' ');
+  const wCycle = wSum <= 0 ? 0 : ((wSum - 1) % 9) + 1;
+  document.getElementById('segOut').textContent =
+    `${segWords}\nWEIGHT SUM: ${wSum} (1-9 Cycle: ${wCycle})  |  ${wParts.slice(0, 18).join(' ')}`;
+
+  const W = 28;
+  const line = (content, cls) => {
+    const raw = content.slice(0, W - 2);
+    const pad = ' '.repeat(Math.max(0, W - 2 - [...raw].length));
+    return `<span class="c-cyan">│</span> <span class="${cls}">${escapeHtml(raw)}${pad}</span> <span class="c-cyan">│</span>`;
+  };
+  const firstLine = (txt.split('\n')[0] || 'IONITY').slice(0, W - 4);
+  document.getElementById('ansiTerm').innerHTML = [
+    `<span class="c-cyan">┌${'─'.repeat(W)}┐</span>`,
+    line('IONITY GLOBAL ANSI v0.4', 'c-white'),
+    `<span class="c-cyan">├${'─'.repeat(W)}┤</span>`,
+    line('> ' + firstLine, 'c-amber'),
+    line(`CYCLE: SEG ${activeSeg} | 10->1 | ≥0`, 'c-blue'),
+    line('LOAD:  ████▓▓▒▒░░ 87%', 'c-pink'),
+    line('CUSTOM: \uE060  \uE061  \uE062  ∞ ∆', 'c-white'),
+    `<span class="c-cyan">└${'─'.repeat(W)}┘</span>`,
+  ].join('\n');
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function insertSample(s) {
+  document.getElementById('src').value = s;
+  render();
+}
+
+function insertChar(ch) {
+  const el = document.getElementById('src');
+  el.value += ch;
+  render();
+}
+
+function copyEl(id) {
+  navigator.clipboard.writeText(document.getElementById(id).textContent);
+}
+
+// Build Quick Palette
+const quickChars = [..."⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ×÷±≠≤≥«»∞∆°•┌┐└┘─│├┤┬┴┼░▒▓█", "\uE060", "\uE061", "\uE062"];
+const qp = document.getElementById('quickPalette');
+for (const ch of quickChars) {
+  const b = document.createElement('button');
+  b.className = 'chip splitz';
+  b.textContent = ch;
+  b.title = 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+  b.onclick = () => insertChar(ch);
+  qp.appendChild(b);
+}
+
+// Build Full Glyph Grid
+const ALL_CHARS = [
+  ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  ..."abcdefghijklmnopqrstuvwxyz",
+  ..."0123456789",
+  ..."!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~",
+  ..."⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ",
+  ..."×÷±≠≤≥«»∞∆°•·",
+  ..."─│┌┐└┘├┤┬┴┼█░▒▓",
+  "\uE060", "\uE061", "\uE062"
+];
+
+function inspect(ch, cell) {
+  document.querySelectorAll('.gcell.active').forEach(c => c.classList.remove('active'));
+  if (cell) cell.classList.add('active');
+  const cp = ch.codePointAt(0);
+  const hex = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
+  const pua = (cp >= 0x20 && cp <= 0x7E) ? 'U+' + (0xE000 + cp - 0x20).toString(16).toUpperCase().padStart(4, '0') : '—';
+  const tok = TEXT_STENCIL[ch.toUpperCase()] || '—';
+  document.getElementById('inspBig').textContent = ch;
+  document.getElementById('inspInfo').innerHTML =
+    `<div><strong>Character:</strong> ${escapeHtml(ch)} &nbsp;|&nbsp; <strong>Unicode:</strong> ${hex} &nbsp;|&nbsp; <strong>PUA Mirror:</strong> ${pua}</div>` +
+    `<div><strong>Text-Stencil Token:</strong> <code style="color:#00f0b5">${escapeHtml(tok)}</code></div>` +
+    `<div style="margin-top:6px;"><button class="chip" onclick="insertChar(${JSON.stringify(ch)})">Insert into Playground</button></div>`;
+}
+
+const gg = document.getElementById('glyphGrid');
+ALL_CHARS.forEach((ch, idx) => {
+  const d = document.createElement('div');
+  d.className = 'gcell';
+  const cp = ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+  d.innerHTML = `<div class="gchar">${escapeHtml(ch)}</div><div class="gmeta">U+${cp}</div>`;
+  d.onclick = () => inspect(ch, d);
+  gg.appendChild(d);
+  if (idx === 0) inspect(ch, d);
+});
+
+['src', 'sz', 'theme', 'glow'].forEach(id => {
+  document.getElementById(id).addEventListener('input', render);
+  document.getElementById(id).addEventListener('change', render);
+});
+document.getElementById('revIn').addEventListener('input', e => {
+  document.getElementById('revOut').textContent = decodeStencil(e.target.value);
+});
+document.getElementById('revIn').value = "/-\\ |3 ,\\'   -, |X|   \\/² > >²";
+document.getElementById('revOut').textContent = decodeStencil(document.getElementById('revIn').value);
+
+function decodeSegments(str) {
+  const SETS = ["ABCDE", "FGHIJ", "KLMNO", "PQRST", "UVWXYZ"];
+  return str.trim().split(/\s+/).map(w =>
+    w.split('.').filter(Boolean).map(tok => {
+      const m = tok.match(/^(\d+),(\d+)$/);
+      if (!m) return tok;
+      const p = +m[1], s = +m[2];
+      if (p === 0) return String(s);
+      return (SETS[s - 1] && SETS[s - 1][p - 1]) ? SETS[s - 1][p - 1] : tok;
+    }).join('')
+  ).join(' ');
+}
+const segRevIn = document.getElementById('segRevIn');
+segRevIn.addEventListener('input', e => {
+  document.getElementById('segRevOut').textContent = decodeSegments(e.target.value);
+});
+document.getElementById('segRevOut').textContent = decodeSegments(segRevIn.value);
+render();
+</script>
+</body>
+</html>

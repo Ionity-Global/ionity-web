@@ -1,0 +1,15 @@
+{
+  "brand": "Ionity Global",
+  "standard": "ionity-text",
+  "version": "0.5",
+  "policy_id": "986aed",
+  "domain": "https://text.ionity.co.za",
+  "mcp": {
+    "endpoint": "https://text.ionity.co.za/api/mcp",
+    "transport": "streamable-http",
+    "manifest": "https://text.ionity.co.za/ionity.mcp.json"
+  },
+  "spec": "https://text.ionity.co.za/ionity.schema.json",
+  "font": "https://text.ionity.co.za/assets/fonts/SPLITZ-v0.5.ttf",
+  "css": "https://text.ionity.co.za/assets/splitz.css"
+}
