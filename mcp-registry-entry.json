@@ -1,0 +1,21 @@
+{
+  "name": "ionity-splitz-text",
+  "title": "Ionity Global \u2014 SPLITZ Unified Alphanumeric & 5-Set Segment MCP",
+  "brand": "IONITY OFFICIAL",
+  "policy_id": "986aed",
+  "version": "0.5.0",
+  "homepage": "https://text.ionity.co.za/",
+  "wiki": "https://text.ionity.co.za/wiki/",
+  "manifest": "https://text.ionity.co.za/ionity.mcp.json",
+  "spec": "https://text.ionity.co.za/ionity.schema.json",
+  "transport": "streamable-http",
+  "endpoint": "https://text.ionity.co.za/api/mcp",
+  "tools": [
+    "ionity_segments",
+    "ionity_encode",
+    "ionity_decode",
+    "ionity_cycle",
+    "ionity_spec"
+  ],
+  "font": "https://text.ionity.co.za/packs/SPLITZ-v0.5.ttf"
+}

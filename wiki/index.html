@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IONITY OFFICIAL Wiki — SPLITZ v0.5 (POLICY-986aed)</title>
+<meta name="description" content="Official IONITY Wiki for SPLITZ v0.5: axioms, 5-set (5-5-5-5-6) matrix, stroke weights, glyph tokens, MCP endpoint and shell dialect." />
+<link rel="stylesheet" href="./splitz.css" />
+<style>
+  :root{--bg:#04060b;--panel:rgba(10,16,28,.84);--border:rgba(0,224,255,.18);--border2:rgba(0,240,181,.3);--accent:#00f0b5;--accent2:#38bdf8;--cyan:#00e0ff;--amber:#ffbe3b;--text:#eaf4ff;--muted:#7f96b3;--glow:0 0 14px rgba(0,240,181,.35)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;line-height:1.6;overflow-x:hidden}
+  .backdrop{position:fixed;inset:0;z-index:-3;background:radial-gradient(1100px 650px at 85% -10%,rgba(0,224,255,.14),transparent 60%),radial-gradient(900px 600px at 5% 95%,rgba(0,240,181,.12),transparent 60%),linear-gradient(180deg,#05070d,#020408)}
+  .grid-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(0,224,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,224,255,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 20%,#000,rgba(0,0,0,.6) 45%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000,rgba(0,0,0,.6) 45%,transparent 85%)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  header{padding:18px 0 8px;border-bottom:1px solid var(--border);margin-bottom:22px}
+  .brandline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-size:14px;font-weight:800;letter-spacing:.3em;color:#fff;text-decoration:none}
+  .brand small{display:block;font-size:9.5px;letter-spacing:.24em;color:var(--cyan);margin-top:3px;font-weight:600}
+  nav.wik {display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+  nav.wik a{color:var(--muted);text-decoration:none;padding:5px 9px;border:1px solid transparent;border-radius:4px}
+  nav.wik a:hover{color:#fff;border-color:var(--border2);background:rgba(0,240,181,.06)}
+  h1{font-size:clamp(26px,4vw,42px);margin:20px 0 6px;letter-spacing:-.4px}
+  h1 .splitz{color:var(--accent);text-shadow:var(--glow)}
+  h2{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:34px 0 10px;padding-top:6px;border-top:1px solid var(--border)}
+  h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:18px 0 6px}
+  p{color:#b9cde3;font-size:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px;margin:12px 0;backdrop-filter:blur(8px)}
+  pre{background:#04070c;border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:12px;color:#bfe9dc;line-height:1.55}
+  code{color:var(--accent2)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+  th,td{border:1px solid var(--border);padding:7px 8px;text-align:left}
+  th{color:var(--cyan);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+  .splitz{font-family:'Ionity SPLITZ',monospace;letter-spacing:.06em}
+  .pill{display:inline-block;font-size:11px;padding:4px 9px;border:1px solid var(--border);border-radius:999px;color:var(--accent2);margin:2px 4px 2px 0}
+  .glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:7px;margin-top:8px}
+  .g{background:#04070c;border:1px solid var(--border);border-radius:7px;text-align:center;padding:7px 2px}
+  .g .c{font-family:'Ionity SPLITZ',monospace;font-size:28px;color:#eaf4ff;line-height:1.15}
+  .g .t{font-size:10px;color:var(--accent);margin-top:3px;word-break:break-all}
+  .g .w{font-size:9px;color:var(--muted)}
+  a{color:var(--accent2)}
+  footer{margin-top:40px;padding:20px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="backdrop"></div><div class="grid-bg"></div>
+<div class="wrap">
+<header>
+  <div class="brandline">
+    <a class="brand" href="../">IONITY OFFICIAL<small>POLICY 986 AED · WIKI</small></a>
+    <nav class="wik">
+      <a href="./#axioms">Axioms</a>
+      <a href="./#matrix">5-Set Matrix</a>
+      <a href="./#glyphs">Glyphs</a>
+      <a href="./#mcp">MCP</a>
+      <a href="./#shell">Shell Dialect</a>
+      <a href="./#official">Official Status</a>
+      <a href="../">← Portal</a>
+    </nav>
+  </div>
+  <h1>SPLITZ <span class="splitz">Wiki</span> — v0.5 <span style="color:var(--muted);font-size:14px">POLICY-986aed</span></h1>
+  <div>
+    <span class="pill">Ionity Global (Pty) Ltd</span><span class="pill">text.ionity.co.za</span><span class="pill">Ionity SPLITZ Regular v0.5</span><span class="pill">140 glyphs · 234 cmap entries</span>
+  </div>
+</header>
+
+<section id="axioms" class="card">
+  <h2 style="border:0;margin-top:0">1 · Protocol Axioms</h2>
+  <h3>A. Contact-point-only stencil geometry</h3>
+  <p>Strokes split <b>only</b> where they touch/join. Curves stay unbroken (P loop, D bowl, R loop, S = C over ɔ, O = (), 9 = c/, 6 = /ɔ). Sharp features with split junctions: <span class="splitz">A /-\</span>, <span class="splitz">C /\</span>, <span class="splitz">M |\/|</span>, <span class="splitz">W |/\|</span>, <span class="splitz">U |_|</span>, <span class="splitz">V \/</span>, <span class="splitz">J ._|</span>, <span class="splitz">X ,\'</span>, <span class="splitz">8 -X_</span>, <span class="splitz">P |></span>, <span class="splitz">D |)</span>.</p>
+  <h3>B. 1–9 cyclic completion, zero floor, no negatives</h3>
+  <p>Active segments are <code>1..9</code>; <code>10</code> completes the cycle back to <code>1</code> — <code>cycle(n) = ((n − 1) % 9) + 1</code> for <code>n &gt; 0</code>. <code>0</code> (<span class="splitz">()</span>) is the absolute floor/origin; negative values do not exist (<code>zero_floor_diff(a,b) = max(0, a − b)</code>).</p>
+  <h3>C. Unified alphanumeric — no separate letter/number alphabets</h3>
+  <p>Letters and digits share the same counting system and glyph drawings: <code>3</code> is reversed <code>E</code> (<span class="splitz">=|</span>), and each letter carries its stencil stroke weight.</p>
+  <h3>D. 5-Set coordinate addressing (5-5-5-5-6 = 26)</h3>
+  <p>Every letter is addressed as <code>pos,set.</code> — <code>pos</code> = 1-based index inside its set, <code>set</code> = 1-based set number, <code>.</code> = terminator. Space = word break. Digits use reserved set 0: <code>0,d.</code></p>
+</section>
+
+<section id="matrix" class="card">
+  <h2 style="border:0;margin-top:0">2 · The 5-Set Matrix &amp; Stroke Weights</h2>
+  <table>
+    <tr><th>Set</th><th>Size</th><th>Pos 1</th><th>Pos 2</th><th>Pos 3</th><th>Pos 4</th><th>Pos 5</th><th>Pos 6</th></tr>
+    <tr><td><b>1</b></td><td>5</td><td>1,1. <b>A</b> w3</td><td>2,1. <b>B</b> w2</td><td>3,1. <b>C</b> w2</td><td>4,1. <b>D</b> w2</td><td>5,1. <b>E</b> w4</td><td>—</td></tr>
+    <tr><td><b>2</b></td><td>5</td><td>1,2. <b>F</b> w3</td><td>2,2. <b>G</b> w2</td><td>3,2. <b>H</b> w3</td><td>4,2. <b>I</b> w3</td><td>5,2. <b>J</b> w3</td><td>—</td></tr>
+    <tr><td><b>3</b></td><td>5</td><td>1,3. <b>K</b> w3</td><td>2,3. <b>L</b> w2</td><td>3,3. <b>M</b> w4</td><td>4,3. <b>N</b> w3</td><td>5,3. <b>O</b> w2</td><td>—</td></tr>
+    <tr><td><b>4</b></td><td>5</td><td>1,4. <b>P</b> w3</td><td>2,4. <b>Q</b> w3</td><td>3,4. <b>R</b> w3</td><td>4,4. <b>S</b> w2</td><td>5,4. <b>T</b> w2</td><td>—</td></tr>
+    <tr><td><b>5</b></td><td>6</td><td>1,5. <b>U</b> w3</td><td>2,5. <b>V</b> w2</td><td>3,5. <b>W</b> w4</td><td>4,5. <b>X</b> w4</td><td>5,5. <b>Y</b> w3</td><td>6,5. <b>Z</b> w3</td></tr>
+  </table>
+  <h3>Verified POC encodings</h3>
+  <table>
+    <tr><th>Plain</th><th>Segments</th><th>Weights</th><th>Sum</th><th>1–9 Cycle</th></tr>
+    <tr><td><code>DI</code></td><td><code>4,1.4,2.</code></td><td>D(2)+I(3)</td><td>5</td><td>5</td></tr>
+    <tr><td><code>ALPHA</code></td><td><code>1,1.2,3.1,4.3,2.1,1.</code></td><td>A3+L2+P3+H3+A3</td><td>14</td><td>5</td></tr>
+    <tr><td><code>IONITY GLOBAL</code></td><td><code>4,2.5,3.4,3.4,2.5,4.5,5. 2,2.2,3.5,3.2,1.1,1.2,3.</code></td><td>—</td><td>—</td><td>—</td></tr>
+  </table>
+</section>
+
+<section id="glyphs" class="card">
+  <h2 style="border:0;margin-top:0">3 · Glyph Reference (Text-Stencil tokens)</h2>
+  <p>Each tile: live SPLITZ glyph, its keyboard token, and its stroke weight (letters).</p>
+  <div class="glyphs" id="glyphsBox"></div>
+</section>
+
+<section id="mcp" class="card">
+  <h2 style="border:0;margin-top:0">4 · Hosted MCP &amp; API</h2>
+  <p><b>Endpoint (Streamable HTTP, JSON-RPC 2.0):</b> <code>POST https://text.ionity.co.za/api/mcp</code></p>
+  <pre># initialize
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
+
+# list tools
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+
+# call encode
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"ionity_segments","arguments":{"mode":"encode","text":"DI ALPHA"}}}</pre>
+  <table>
+    <tr><th>Tool</th><th>REST route</th><th>Purpose</th></tr>
+    <tr><td><code>ionity_segments</code></td><td>/api/segments?text=DI</td><td>Encode/decode 5-set coordinates + stroke weights</td></tr>
+    <tr><td><code>ionity_encode</code></td><td>/api/encode?text=DI</td><td>Text-Stencil ASCII, PUA hex, 1–9 cycle</td></tr>
+    <tr><td><code>ionity_decode</code></td><td>/api/decode?text=...</td><td>Stencil/PUA/segments → plain</td></tr>
+    <tr><td><code>ionity_cycle</code></td><td>/api/cycle?text=...</td><td>Unified 1–9 cyclic value</td></tr>
+    <tr><td><code>ionity_spec</code></td><td>/ionity.schema.json</td><td>Spec, partition, weights, tokens, font URL</td></tr>
+  </table>
+  <p><b>Discovery:</b> <a href="../ionity.mcp.json">ionity.mcp.json</a> · <a href="../.well-known/mcp.json">.well-known/mcp.json</a> · <a href="../ionity.schema.json">ionity.schema.json</a></p>
+</section>
+
+<section id="shell" class="card">
+  <h2 style="border:0;margin-top:0">5 · Shell Dialect &amp; PUA</h2>
+  <p>Text-Stencil tokens use ASCII keyboard symbols only; PUA mirrors printable ASCII at <code>U+E000..U+E05E</code>, plus composites <code>U+E060</code> (\‌/²), <code>U+E061</code> (&gt;²), <code>U+E062</code> (^∞).</p>
+  <pre id="sampleStencil"></pre>
+  <p>Font CDN: <a href="../packs/SPLITZ-v0.5.ttf">SPLITZ-v0.5.ttf</a> · CSS: <a href="../splitz.css">splitz.css</a> · Specimen: <a href="../packs/SPLITZ-v0.5-specimen.png">PNG</a></p>
+</section>
+
+<section id="official" class="card">
+  <h2 style="border:0;margin-top:0">6 · Official Status — How IONITY OFFICIAL Is Declared &amp; Verified</h2>
+  <p>Official status is a layered, machine-verifiable declaration:</p>
+  <h3>1. Domain anchoring (authoritative)</h3>
+  <p>Canonical host <code>https://text.ionity.co.za/</code> served under the <code>ionity.co.za</code> zone (Cloudflare), with GitHub Pages (<code>Ionity-Global/ionity-web</code>) + published policy <code>POLICY-986aed</code> / <code>Policy 986 AED</code>.</p>
+  <h3>2. Well-known discovery</h3>
+  <pre>https://text.ionity.co.za/.well-known/mcp.json
+https://text.ionity.co.za/.well-known/mcp-servers.json
+https://text.ionity.co.za/.well-known/ionity-text.json
+https://text.ionity.co.za/ionity.mcp.json
+https://text.ionity.co.za/ionity.schema.json</pre>
+  <h3>3. DNS TXT attestation (optional but recommended)</h3>
+  <pre>_ionity-text.text.ionity.co.za. TXT "v=ionity-text1; policy=986aed; spec=https://text.ionity.co.za/ionity.schema.json; mcp=https://text.ionity.co.za/api/mcp"</pre>
+  <h3>4. Brand &amp; signature</h3>
+  <p>IONITY OFFICIAL wordmark, orbital node mark, Policy 986 AED, author <b>Johan Wilhelm van Antwerp</b> / Ionity Global (Pty) Ltd.</p>
+  <h3>5. Registry entry</h3>
+  <p>Listed as <code>ionity-splitz-text</code> in public MCP directories / GitHub org <code>Ionity-Global</code>; see <code>ionity.mcp.json</code>.</p>
+</section>
+
+<footer>
+  IONITY OFFICIAL · Ionity Global (Pty) Ltd · POLICY 986 AED · <a href="../">text.ionity.co.za portal</a> · <a href="https://index.ionity.co.za/">index.ionity.co.za</a> · <a href="https://ionity.co.za/">ionity.co.za</a>
+</footer>
+</div>
+<script>
+const SETS=["ABCDE","FGHIJ","KLMNO","PQRST","UVWXYZ"];
+const WEIGHTS={A:3,B:2,C:2,D:2,E:4,F:3,G:2,H:3,I:3,J:3,K:3,L:2,M:4,N:3,O:2,P:3,Q:3,R:3,S:2,T:2,U:3,V:2,W:4,X:4,Y:3,Z:3};
+const TEXT_STENCIL={A:"/-\\",B:"|3",C:"/\\",D:"|)",E:"|=",F:"|~",G:"C¬",H:"|-|",I:"'|'",J:"._|",K:"|<",L:"|_",M:"|\\/|",N:"|\\|",O:"()",P:"|>",Q:"(),",R:"|>,",S:"Cɔ",T:"-|-",U:"|_|",V:"\\/",W:"|/\\|",X:",\\'",Y:"V|",Z:"-/-","0":"()","1":"'|","2":"~_","3":"=|","4":"|+|","5":"5","6":"/ɔ","7":"-/","8":"-X_","9":"c/"};
+const box=document.getElementById('glyphsBox');
+const rows=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ",..."0123456789"];
+for(const ch of rows){
+  const d=document.createElement('div'); d.className='g';
+  const w=WEIGHTS[ch];
+  d.innerHTML=`<div class="c">${ch}</div><div class="t">${(TEXT_STENCIL[ch]||ch).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div><div class="w">${w?'w'+w:'digit'}</div>`;
+  box.appendChild(d);
+}
+document.getElementById('sampleStencil').textContent='IONITY GLOBAL 0378  ->  '+ 'IONITY GLOBAL'.split(' ').map(w=>[...w].map(c=>TEXT_STENCIL[c]||c).join(' ')).join('   ');
+</script>
+</body>
+</html>
