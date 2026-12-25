@@ -56,9 +56,10 @@
   header.official{position:sticky;top:0;z-index:20;background:rgba(4,6,11,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
   .ohead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
   .obrand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
-  .onode{width:44px;height:44px;flex:none}
+  .onode{width:46px;height:46px;flex:none;display:block}
   .oword{font-size:15px;font-weight:800;letter-spacing:.34em;line-height:1.05;color:#fff}
-  .oword small{display:block;font-size:9.5px;letter-spacing:.28em;color:var(--cyan);font-weight:600;margin-top:3px}
+  .owordimg{height:26px;width:auto;display:block;margin-bottom:2px}
+  .oword small{display:block;font-size:9.5px;letter-spacing:.28em;color:var(--cyan);font-weight:600;margin-top:2px}
   .onav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .onav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border:1px solid transparent;border-radius:4px;transition:.15s}
   .onav a:hover{color:#fff;border-color:var(--border2);background:rgba(0,240,181,.06)}
@@ -137,17 +138,17 @@
 <div class="backdrop-grid"></div>
 <div class="backdrop-stars"></div>
 <div class="orb a"></div><div class="orb b"></div>
+<link rel="icon" type="image/svg+xml" href="https://index.ionity.co.za/assets/official/ionity-favicon.svg" />
+<meta property="og:image" content="https://index.ionity.co.za/assets/official/og-preview-card.svg" />
 
 <header class="official">
   <div class="wrap ohead">
-    <a class="obrand" href="#top">
-      <svg class="onode" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e0ff"/><stop offset="1" stop-color="#00f0b5"/></linearGradient></defs>
-        <polygon points="24,4 41,14 41,34 24,44 7,34 7,14" stroke="url(#ng)" stroke-width="2.2" fill="rgba(0,224,255,.07)"/>
-        <circle cx="24" cy="24" r="4.2" fill="url(#ng)"/>
-        <circle cx="24" cy="24" r="10.5" stroke="rgba(0,240,181,.45)" stroke-width="1.3" stroke-dasharray="3 4"/>
-      </svg>
-      <div class="oword">IONITY OFFICIAL<small>POLICY 986 AED · text.ionity.co.za</small></div>
+    <a class="obrand" href="https://index.ionity.co.za/" target="_blank" rel="noopener">
+      <img class="onode" src="https://index.ionity.co.za/assets/official/ionity-node-mark-transparent.svg" alt="IONITY Official Orbital Node / Logo" />
+      <span class="oword">
+        <img src="https://index.ionity.co.za/assets/official/ionity-wordmark-transparent-dark.svg" alt="IONITY" class="owordimg" />
+        <small>IONITY OFFICIAL · POLICY 986 AED · text.ionity.co.za</small>
+      </span>
     </a>
     <nav class="onav">
       <a href="./wiki/">Wiki</a>
@@ -157,6 +158,7 @@
       <a href="./packs/SPLITZ-v0.5.ttf">Font</a>
       <a href="./ionity.mcp.json">Manifest</a>
       <a href="./ionity.schema.json">Schema</a>
+      <a href="./unified-icon-pack/">Icon Pack</a>
       <span class="obadge">OFFICIAL</span>
     </nav>
   </div>
@@ -168,6 +170,7 @@
       <span class="pill g">OFFICIAL STANDARD</span>
       <span class="pill">POLICY-986aed</span>
       <span class="pill">v0.5 · POC FORMALIZED</span>
+      <span class="pill">BRANDING: <a href="https://index.ionity.co.za/" style="color:var(--cyan)">index.ionity.co.za</a></span>
     </div>
     <h1><span class="splitz">SPLITZ</span> — Unified Alphanumeric<br/>&amp; 5-Set Segment Protocol</h1>
     <p class="lead">Ionity Global (Pty) Ltd’s official <b>contact-point stencil</b> alphabet where letters and numbers share one <b>1→9</b> cycle (10 completes to 1, 0 = <span class="splitz">()</span> floor, no negatives) and every glyph carries a verified stroke-weight and a <b>pos,set.</b> 5-set coordinate — hosted for humans and AI agents via MCP.</p>
@@ -269,8 +272,11 @@
   </section>
 
   <footer>
-    <div><b style="color:#fff;letter-spacing:.18em">IONITY OFFICIAL</b> · Ionity Global (Pty) Ltd · POLICY 986 AED · Johan Wilhelm van Antwerp</div>
-    <div><a href="./wiki/">Wiki</a> · <a href="./ionity.mcp.json">MCP</a> · <a href="./packs/SPLITZ-v0.5.ttf">Font</a> · <a href="https://index.ionity.co.za/">index.ionity.co.za</a> · <a href="https://ionity.co.za/">ionity.co.za</a></div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <img src="https://index.ionity.co.za/assets/official/ionity-node-mark-transparent.svg" alt="" style="height:30px"/>
+      <div><b style="color:#fff;letter-spacing:.18em">IONITY OFFICIAL</b> · Ionity Global (Pty) Ltd · POLICY 986 AED · Johan Wilhelm van Antwerp</div>
+    </div>
+    <div><a href="./wiki/">Wiki</a> · <a href="./unified-icon-pack/">Icon Pack</a> · <a href="./ionity.mcp.json">MCP</a> · <a href="./packs/SPLITZ-v0.5.ttf">Font</a> · <a href="https://index.ionity.co.za/assets/official/">Official Brand Assets</a> · <a href="https://ionity.co.za/">ionity.co.za</a></div>
   </footer>
 </div>
 
