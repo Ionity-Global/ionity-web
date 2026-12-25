@@ -1,0 +1,10 @@
+[
+  {"id": "splitz-overview", "text": "IONITY SPLITZ v0.5 unified 1-9 alphanumeric contact-point stencil protocol text.ionity.co.za POLICY 986 AED", "tags": ["splitz", "protocol", "overview"]},
+  {"id": "splitz-matrix", "text": "5-set matrix ABCDE FGHIJ KLMNO PQRST UVWXYZ stroke weights coordinates pos,set. 26 letters", "tags": ["matrix", "weights"]},
+  {"id": "splitz-cycle", "text": "1-9 cyclic completion 10 completes back to 1 zero floor no negatives origin ()", "tags": ["cycle", "axioms"]},
+  {"id": "splitz-mcp", "text": "MCP tools ionity_segments ionity_encode ionity_decode ionity_cycle ionity_spec manifest ionity.mcp.json", "tags": ["mcp", "tools"]},
+  {"id": "splitz-poc", "text": "POLICY-986aed POC DI 4,1.4,2. ALPHA 1,1.2,3,1,4,3,2,1,1 weight 14", "tags": ["poc", "policy"]},
+  {"id": "ionity-brand", "text": "Ionity Global Pty Ltd BUILDING TOMORROW TODAY Proudly South African www.ionity.co.za ai@ionity.today +27 646 999 877", "tags": ["brand", "contact"]},
+  {"id": "ionity-ecosystem", "text": "Ionity MCP Hub mcp.ionity.co.za pdfpilot seo scope sky nft taxpilot federation tools", "tags": ["ecosystem", "mcp"]},
+  {"id": "ionity-neuromathway", "text": "Neuromathway static neuro-symbolic architecture symbolic RAG vector inference edge worker", "tags": ["ml", "neuromathway"]}
+]
