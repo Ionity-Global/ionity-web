@@ -4,7 +4,12 @@
     "endpoint": "https://text.ionity.co.za/api/mcp",
     "transport": "streamable-http",
     "method": "POST",
-    "manifest": "https://text.ionity.co.za/ionity.mcp.json"
+    "manifest": "https://text.ionity.co.za/ionity.mcp.json",
+    "splitz": {
+      "endpoint": "https://text.ionity.co.za/api/mcp",
+      "manifest": "https://text.ionity.co.za/ionity.mcp.json",
+      "spec": "https://text.ionity.co.za/ionity.schema.json"
+    }
   },
   "brand": "Ionity Global",
   "policy_id": "986aed",
