@@ -1,0 +1,55 @@
+{
+  "name": "za.co.ionity/mcp-hub",
+  "description": "Ionity MCP Hub — federated tools for AI agents: PDFPilot, SEOPilot, Scope, Sky, NFT, TaxPilot and SPLITZ text protocol (text.ionity.co.za).",
+  "version": "1.1.0",
+  "websiteUrl": "https://mcp.ionity.co.za/",
+  "vendor": {
+    "name": "Ionity Global (Pty) Ltd",
+    "url": "https://www.ionity.co.za/",
+    "email": "ai@ionity.today",
+    "country": "ZA"
+  },
+  "transport": "streamable-http",
+  "endpoint": "https://mcp.ionity.co.za/pdfpilot/mcp",
+  "endpoints": {
+    "pdfpilot": "https://mcp.ionity.co.za/pdfpilot/mcp",
+    "seo": "https://mcp.ionity.co.za/seo/mcp",
+    "scope": "https://mcp.ionity.co.za/scope/mcp",
+    "splitz": "https://text.ionity.co.za/api/mcp"
+  },
+  "federation": {
+    "splitz": {
+      "name": "ionity-splitz-text",
+      "manifest": "https://text.ionity.co.za/ionity.mcp.json",
+      "spec": "https://text.ionity.co.za/ionity.schema.json",
+      "policy_id": "986aed",
+      "version": "0.5",
+      "tools": [
+        "ionity_segments",
+        "ionity_encode",
+        "ionity_decode",
+        "ionity_cycle",
+        "ionity_spec"
+      ]
+    }
+  },
+  "auth": {
+    "note": "Google sign-in (Firebase ID token) as Authorization: Bearer <token> from projects ionity-taxpilot, scope-ionity or ionity-seopilot, or an MCP API key mpk_<id>_<secret>. SPLITZ text tools are stateless/public read or Ionity-account gated.",
+    "allowedProjects": [
+      "ionity-taxpilot",
+      "scope-ionity",
+      "ionity-seopilot"
+    ],
+    "allowedDomains": [
+      "@ionity.digital",
+      "@ionity.today",
+      "@ionity.co.za"
+    ]
+  },
+  "governance": {
+    "policy": "POLICY 986 AED",
+    "license": "AED 900 / AED 990",
+    "privacy": "POPIA/GDPR compliant; telemetry de-identified"
+  },
+  "updated": "2026-12-25"
+}
