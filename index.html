@@ -2,339 +2,225 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IONITY OFFICIAL — SPLITZ Unified Alphanumeric &amp; 5-Set Segment Protocol · text.ionity.co.za</title>
-<meta name="description" content="IONITY OFFICIAL branding — SPLITZ v0.5 unified 1-9 alphanumeric stencil standard, POLICY-986aed 5-set (5-5-5-5-6) segment coordinates, hosted MCP, font CDN and wiki. Ionity Global (Pty) Ltd." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>IONITY OFFICIAL — SPLITZ Unified Alphanumeric Protocol · text.ionity.co.za</title>
+<meta name="description" content="IONITY OFFICIAL SPLITZ v0.5: a unified 1–9 alphanumeric contact-point stencil standard by Ionity Global (Pty) Ltd. 5-set segment coordinates, hosted MCP, custom ANSI font and API. POLICY 986 AED." />
+<meta name="theme-color" content="#07080D" />
+<link rel="canonical" href="https://text.ionity.co.za/" />
+<meta property="og:type" content="website" />
 <meta property="og:title" content="IONITY OFFICIAL — SPLITZ v0.5 · text.ionity.co.za" />
-<meta property="og:description" content="Unified 1-9 alphanumeric stencil protocol. POLICY-986aed 5-set segment coordinates, MCP tools, custom ANSI font." />
+<meta property="og:description" content="Unified 1–9 alphanumeric stencil protocol. 5-set segment coordinates, hosted MCP, custom font." />
 <meta property="og:url" content="https://text.ionity.co.za/" />
+<meta property="og:image" content="https://index.ionity.co.za/assets/official/og-preview-card.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="https://index.ionity.co.za/assets/official/ionity-favicon.svg" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="stylesheet" href="./assets/ionity-final.css" />
 <link rel="stylesheet" href="./splitz.css" />
-<style>
-  :root{
-    --bg:#04060b; --panel:rgba(10,16,28,.82); --panel2:rgba(7,11,20,.9);
-    --border:rgba(0,224,255,.18); --border2:rgba(0,240,181,.32);
-    --accent:#00f0b5; --accent2:#38bdf8; --cyan:#00e0ff; --amber:#ffbe3b; --pink:#ff5ca8;
-    --text:#eaf4ff; --muted:#7f96b3;
-    --glow:0 0 14px rgba(0,240,181,.35);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;padding:0;background:var(--bg);color:var(--text);
-    font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;line-height:1.55;overflow-x:hidden;
-  }
-  /* ---------- OFFICIAL BACKDROP ---------- */
-  .backdrop{position:fixed;inset:0;z-index:-3;background:
-    radial-gradient(1200px 700px at 80% -10%, rgba(0,224,255,.14), transparent 60%),
-    radial-gradient(900px 600px at 5% 95%, rgba(0,240,181,.12), transparent 60%),
-    radial-gradient(700px 400px at 50% 45%, rgba(56,189,248,.06), transparent 70%),
-    linear-gradient(180deg,#05070d 0%,#04060b 45%,#020408 100%);
-  }
-  .backdrop-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55;
-    background-image:
-      linear-gradient(rgba(0,224,255,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,224,255,.06) 1px, transparent 1px);
-    background-size:56px 56px;
-    mask-image: radial-gradient(ellipse at 50% 20%, #000 0%, rgba(0,0,0,.65) 45%, transparent 85%);
-    -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 0%, rgba(0,0,0,.65) 45%, transparent 85%);
-  }
-  .backdrop-stars{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
-    background-image:radial-gradient(1px 1px at 12% 22%, #fff, transparent),radial-gradient(1px 1px at 82% 18%, #9be8ff, transparent),
-    radial-gradient(1.4px 1.4px at 45% 8%, #fff, transparent),radial-gradient(1px 1px at 70% 62%, #7ff0d0, transparent),
-    radial-gradient(1px 1px at 28% 74%, #fff, transparent),radial-gradient(1.2px 1.2px at 90% 82%, #9be8ff, transparent);
-    background-size:100% 100%;animation:twinkle 6s ease-in-out infinite alternate;}
-  @keyframes twinkle{from{opacity:.25}to{opacity:.6}}
-  .orb{position:fixed;border-radius:50%;filter:blur(60px);z-index:-2;pointer-events:none;opacity:.5}
-  .orb.a{width:420px;height:420px;left:-120px;top:-120px;background:radial-gradient(circle,rgba(0,224,255,.35),transparent 70%);animation:float1 18s ease-in-out infinite alternate}
-  .orb.b{width:520px;height:520px;right:-160px;bottom:-160px;background:radial-gradient(circle,rgba(0,240,181,.25),transparent 70%);animation:float2 22s ease-in-out infinite alternate}
-  @keyframes float1{to{transform:translate(80px,60px) scale(1.08)}}
-  @keyframes float2{to{transform:translate(-70px,-50px) scale(1.06)}}
-  .splitz{font-family:'Ionity SPLITZ',monospace;letter-spacing:.06em}
-  .wrap{max-width:1320px;margin:0 auto;padding:0 22px}
-
-  /* ---------- OFFICIAL HEADER ---------- */
-  header.official{position:sticky;top:0;z-index:20;background:rgba(4,6,11,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
-  .ohead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
-  .obrand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
-  .onode{width:46px;height:46px;flex:none;display:block}
-  .oword{font-size:15px;font-weight:800;letter-spacing:.34em;line-height:1.05;color:#fff}
-  .owordimg{height:26px;width:auto;display:block;margin-bottom:2px}
-  .oword small{display:block;font-size:9.5px;letter-spacing:.28em;color:var(--cyan);font-weight:600;margin-top:2px}
-  .onav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  .onav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border:1px solid transparent;border-radius:4px;transition:.15s}
-  .onav a:hover{color:#fff;border-color:var(--border2);background:rgba(0,240,181,.06)}
-  .onav a.live{border-color:var(--border2);color:var(--accent)}
-  .obadge{font-size:10px;letter-spacing:.16em;padding:4px 9px;border:1px solid var(--border2);border-radius:999px;color:var(--accent);background:rgba(0,240,181,.07)}
-
-  /* ---------- HERO ---------- */
-  .hero{padding:54px 0 26px;position:relative}
-  .hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
-  .hero h1{font-size:clamp(30px,5vw,56px);margin:0;line-height:1.02;letter-spacing:-.5px}
-  .hero h1 .splitz{color:var(--accent);text-shadow:var(--glow)}
-  .hero p.lead{max-width:760px;color:#b9cde3;font-size:15px;margin:14px 0 0}
-  .hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .pill{font-size:11px;letter-spacing:.08em;padding:5px 10px;border:1px solid var(--border);border-radius:999px;color:var(--accent2);background:rgba(56,189,248,.06)}
-  .pill.g{color:var(--accent);border-color:var(--border2);background:rgba(0,240,181,.07)}
-  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:12.5px;letter-spacing:.06em;padding:10px 16px;border-radius:6px;border:1px solid var(--border2);color:var(--accent);background:rgba(0,240,181,.07);cursor:pointer;font-family:inherit;transition:.15s}
-  .btn:hover{background:rgba(0,240,181,.16);box-shadow:var(--glow)}
-  .btn.ghost{border-color:var(--border);color:#cfe4fb;background:rgba(56,189,248,.05)}
-  .btn.ghost:hover{border-color:var(--accent2);box-shadow:0 0 14px rgba(56,189,248,.28)}
-
-  /* ---------- CARDS / GRID ---------- */
-  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:26px}
-  @media(max-width:980px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
-  .card h2{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;display:flex;align-items:center;gap:8px}
-  .card h2::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-
-  textarea,input[type=text]{width:100%;background:#05080f;color:var(--text);border:1px solid var(--border);border-radius:7px;padding:11px 12px;font-family:inherit;font-size:14.5px;resize:vertical}
-  textarea:focus,input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
-  .row{margin-top:14px}
-  .label{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase}
-  .out{background:#04070c;border:1px solid var(--border);border-radius:7px;padding:11px 12px;font-size:15px;color:#c8f7e8;white-space:pre-wrap;word-break:break-word;min-height:22px}
-  .out.amber{color:var(--amber)} .out.blue{color:var(--accent2)}
-  .mini{background:#0d1526;border:1px solid var(--border);color:var(--text);border-radius:4px;padding:4px 8px;font-size:11px;cursor:pointer;font-family:inherit}
-  .mini:hover{border-color:var(--accent);color:var(--accent)}
-
-  /* ---------- STATS / MCP ---------- */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 4px}
-  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px}
-  .stat b{display:block;font-size:22px;color:#fff;letter-spacing:.02em}
-  .stat span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-  .tool{background:#04070c;border:1px solid var(--border);border-radius:8px;padding:11px 12px;font-size:12.5px}
-  .tool b{color:var(--accent)}
-  .tool code{color:var(--accent2);font-size:11px}
-  .tool .hint{color:var(--muted);font-size:11px;display:block;margin-top:4px}
-  .setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
-  .setcard{background:#04070c;border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:12.5px}
-  .setcard b{color:var(--accent)}
-  .setcard em{font-style:normal;color:var(--muted);font-size:11px}
-
-  /* ---------- WIKI ---------- */
-  section.block{margin-top:34px}
-  section.block h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:0 0 4px}
-  section.block .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
-  .wiki{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-  .wcard{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;text-decoration:none;color:var(--text);transition:.15s;display:block}
-  .wcard:hover{border-color:var(--border2);box-shadow:var(--glow);transform:translateY(-2px)}
-  .wcard h4{margin:0 0 8px;font-size:13.5px;color:var(--accent)}
-  .wcard p{margin:0;font-size:12.5px;color:#a9bdd6;line-height:1.55}
-  .wcard .tag{display:inline-block;margin-top:10px;font-size:10px;letter-spacing:.14em;color:var(--accent2);border:1px solid var(--border);border-radius:999px;padding:3px 8px}
-
-  pre.code{background:#04070c;border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:12px;color:#bfe9dc;line-height:1.5}
-  table.matrix{width:100%;border-collapse:collapse;font-size:12.5px}
-  table.matrix th,table.matrix td{border:1px solid var(--border);padding:7px 8px;text-align:left}
-  table.matrix th{color:var(--cyan);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
-
-  footer{margin-top:46px;padding:22px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:11.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-  footer a{color:var(--accent2);text-decoration:none}
-</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "IONITY SPLITZ",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web, iOS, Android",
+  "url": "https://text.ionity.co.za/",
+  "description": "Unified 1-9 alphanumeric stencil protocol with 5-set segment coordinates, hosted MCP and custom ANSI font.",
+  "creator": { "@type": "Organization", "name": "Ionity Global (Pty) Ltd", "url": "https://www.ionity.co.za/", "email": "ai@ionity.today", "telephone": "+27 646 999 877", "address": { "@type": "PostalAddress", "addressLocality": "Centurion", "addressRegion": "Gauteng", "addressCountry": "ZA" } },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ZAR" },
+  "version": "0.5",
+  "license": "https://www.ionity.co.za/license.html"
+}
+</script>
 </head>
 <body>
-<div class="backdrop"></div>
-<div class="backdrop-grid"></div>
-<div class="backdrop-stars"></div>
-<div class="orb a"></div><div class="orb b"></div>
-<link rel="icon" type="image/svg+xml" href="https://index.ionity.co.za/assets/official/ionity-favicon.svg" />
-<meta property="og:image" content="https://index.ionity.co.za/assets/official/og-preview-card.svg" />
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- 3D backdrop -->
+<div class="backdrop" aria-hidden="true"></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+<div class="orb a" aria-hidden="true"></div>
+<div class="orb b" aria-hidden="true"></div>
 
 <header class="official">
   <div class="wrap ohead">
-    <a class="obrand" href="https://index.ionity.co.za/" target="_blank" rel="noopener">
-      <img class="onode" src="https://index.ionity.co.za/assets/official/ionity-node-mark-transparent.svg" alt="IONITY Official Orbital Node / Logo" />
+    <a class="obrand" href="https://www.ionity.co.za/" rel="noopener">
+      <img class="onode" src="https://index.ionity.co.za/assets/official/ionity-node-mark-transparent.svg" alt="IONITY Official Orbital Node" width="40" height="40" />
       <span class="oword">
-        <img src="https://index.ionity.co.za/assets/official/ionity-wordmark-transparent-dark.svg" alt="IONITY" class="owordimg" />
+        <img class="owordimg" src="https://index.ionity.co.za/assets/official/ionity-wordmark-transparent-dark.svg" alt="IONITY" />
         <small>IONITY OFFICIAL · POLICY 986 AED · text.ionity.co.za</small>
       </span>
     </a>
-    <nav class="onav">
-      <a href="./wiki/">Wiki</a>
+    <nav class="onav" aria-label="Primary">
       <a href="#playground">Playground</a>
-      <a href="#mcp">MCP</a>
+      <a href="./wiki/">Wiki</a>
       <a href="#matrix">5-Set Matrix</a>
       <a href="./packs/SPLITZ-v0.5.ttf">Font</a>
-      <a href="./ionity.mcp.json">Manifest</a>
-      <a href="./ionity.schema.json">Schema</a>
       <a href="./unified-icon-pack/">Icon Pack</a>
+      <a href="https://www.ionity.co.za/" rel="noopener">ionity.co.za</a>
       <span class="obadge">OFFICIAL</span>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
+<main id="main" class="wrap">
   <section class="hero" id="top">
     <div class="hero-top">
       <span class="pill g">OFFICIAL STANDARD</span>
       <span class="pill">POLICY-986aed</span>
-      <span class="pill">v0.5 · POC FORMALIZED</span>
-      <span class="pill">BRANDING: <a href="https://index.ionity.co.za/" style="color:var(--cyan)">index.ionity.co.za</a></span>
+      <span class="pill o">v0.5 · POC</span>
     </div>
     <h1><span class="splitz">SPLITZ</span> — Unified Alphanumeric<br/>&amp; 5-Set Segment Protocol</h1>
-    <p class="lead">Ionity Global (Pty) Ltd’s official <b>contact-point stencil</b> alphabet where letters and numbers share one <b>1→9</b> cycle (10 completes to 1, 0 = <span class="splitz">()</span> floor, no negatives) and every glyph carries a verified stroke-weight and a <b>pos,set.</b> 5-set coordinate — hosted for humans and AI agents via MCP.</p>
-    <div class="meta">
-      <span class="pill">Host: text.ionity.co.za</span>
-      <span class="pill">PUA U+E000..U+E062</span>
-      <span class="pill">Font: SPLITZ-v0.5.ttf</span>
-      <span class="pill">Policy 986 AED</span>
-    </div>
+    <p class="lead">One contact-point stencil alphabet where letters and numbers share a single 1→9 cycle. Zero floor, no negatives. Five sets, fixed stroke weights, hosted MCP.</p>
     <div class="cta">
-      <a class="btn" href="#playground">▶ Open Live Playground</a>
-      <a class="btn ghost" href="./wiki/">📖 Read Wiki</a>
-      <a class="btn ghost" href="./ionity.mcp.json">⚡ MCP Manifest</a>
-      <a class="btn ghost" href="./packs/SPLITZ-v0.5.ttf">⬇ Download Font</a>
+      <a class="btn primary" href="#playground">Open Playground</a>
+      <a class="btn ghost" href="./wiki/">Read Wiki</a>
+      <a class="btn ghost" href="./packs/SPLITZ-v0.5.ttf">Download Font</a>
     </div>
   </section>
 
   <div class="stats">
     <div class="stat"><b>26</b><span>Letters · 5 sets (5-5-5-5-6)</span></div>
-    <div class="stat"><b>1→9→1</b><span>Cyclic segments · 10 completes</span></div>
-    <div class="stat"><b>140</b><span>Glyphs · 234 cmap entries</span></div>
+    <div class="stat"><b>1→9→1</b><span>Cyclic · 10 completes</span></div>
+    <div class="stat"><b>140</b><span>Glyphs · 234 cmap</span></div>
     <div class="stat"><b>5</b><span>Hosted MCP tools</span></div>
   </div>
 
-  <!-- ================= PLAYGROUND ================= -->
+  <!-- PLAYGROUND -->
   <div class="grid" id="playground">
     <div class="card">
-      <h2>1 · Live Type, Translate &amp; 5-Set Segment Coordinates</h2>
-      <textarea id="src" rows="3">IONITY GLOBAL v0.5: A B C D E 0 1 2 3 6 7 8 9</textarea>
+      <h2>Live Type &amp; Segment Coordinates</h2>
+      <textarea id="src" rows="2">IONITY GLOBAL v0.5: A B C D E 0 1 2 3 6 7 8 9</textarea>
       <div class="row">
-        <div class="label"><span>SPLITZ Font Render (official contact-point stencil)</span><button class="mini" onclick="copyEl('fontOut')">COPY</button></div>
-        <div id="fontOut" class="out splitz" style="font-size:44px;color:#00f0b5;text-shadow:0 0 14px rgba(0,240,181,.45);"></div>
+        <div class="label"><span>SPLITZ Font Render</span><button class="mini" data-copy="fontOut">Copy</button></div>
+        <div id="fontOut" class="out splitz" style="font-size:clamp(26px,5vw,42px);color:var(--cyan);text-shadow:var(--glow);line-height:1.25;"></div>
       </div>
       <div class="row">
-        <div class="label"><span>Text-Stencil ANSI Dialect</span><button class="mini" onclick="copyEl('stencilOut')">COPY</button></div>
+        <div class="label"><span>Text-Stencil ASCII</span><button class="mini" data-copy="stencilOut">Copy</button></div>
         <div id="stencilOut" class="out"></div>
       </div>
       <div class="row">
-        <div class="label"><span>POLICY-986aed 5-Set Coordinates (pos,set.) + Stroke Weights</span><button class="mini" onclick="copyEl('segOut')">COPY</button></div>
+        <div class="label"><span>5-Set Coordinates (pos,set.) + Weights</span><button class="mini" data-copy="segOut">Copy</button></div>
         <div id="segOut" class="out"></div>
       </div>
-      <div class="row label"><span>Reverse: Segments → Plain</span></div>
-      <input id="segRev" type="text" value="4,1.4,2. 1,1.2,3.1,4.3,2.1,1." />
-      <div id="segRevOut" class="out amber" style="margin-top:6px;"></div>
+      <div class="row">
+        <div class="label"><span>Decode Segments → Plain</span></div>
+        <input id="segRev" type="text" value="4,1.4,2. 1,1.2,3.1,4.3,2.1,1." />
+        <div id="segRevOut" class="out amber" style="margin-top:6px;"></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2>2 · Unified 1–9 Cycle &amp; Official MCP</h2>
+      <h2>1–9 Cycle <button class="mcp-toggle" id="mcpToggle" aria-expanded="false" aria-controls="mcpPanel">MCP · relay</button></h2>
       <div id="cycleOut" class="out blue"></div>
-      <div class="row label"><span>Quick Insert: Powers · Ops · ANSI · PUA</span></div>
-      <div id="palette" style="display:flex;flex-wrap:wrap;gap:5px"></div>
       <div class="row">
-        <div class="label"><span>Official MCP Endpoint (Streamable HTTP)</span><button class="mini" onclick="testMcp()">CALL</button></div>
-        <pre class="code" id="mcpOut" style="margin:0">POST https://text.ionity.co.za/api/mcp
-{"jsonrpc":"2.0","id":1,"method":"tools/list"}</pre>
+        <div class="label"><span>Insert Powers · Ops · ANSI · PUA</span></div>
+        <div class="chiprow" id="palette"></div>
+      </div>
+      <div class="row" id="mcpPanel" hidden>
+        <div class="label"><span>MCP Relay Endpoints</span></div>
+        <pre class="code" id="mcpOut">POST https://text.ionity.co.za/api/mcp
+POST https://mcp.ionity.co.za/pdfpilot/mcp
+GET  https://mcp.ionity.co.za/.well-known/mcp.json</pre>
       </div>
     </div>
   </div>
 
-  <!-- ================= MCP SECTION ================= -->
-  <section class="block" id="mcp">
-    <h3>3 · Hosted MCP Tools &amp; Discovery (text.ionity.co.za)</h3>
-    <div class="sub">Machine-readable official definitions: <a href="./ionity.mcp.json" style="color:var(--accent2)">ionity.mcp.json</a> · <a href="./ionity.schema.json" style="color:var(--accent2)">ionity.schema.json</a> · <a href="./.well-known/mcp.json" style="color:var(--accent2)">.well-known/mcp.json</a> · <a href="./wiki/" style="color:var(--accent2)">Wiki</a></div>
-    <div class="tools">
-      <div class="tool"><b>ionity_segments</b><br/><code>/api/segments</code><span class="hint">Encode/decode 5-set coordinates (DI ↔ 4,1.4,2.) with stroke weights &amp; 1–9 cycle.</span></div>
-      <div class="tool"><b>ionity_encode</b><br/><code>/api/encode</code><span class="hint">Plain text → Text-Stencil ANSI, PUA U+E000+, 1–9 cycle &amp; segments.</span></div>
-      <div class="tool"><b>ionity_decode</b><br/><code>/api/decode</code><span class="hint">Text-Stencil ANSI, PUA, or segment coordinates → plain text.</span></div>
-      <div class="tool"><b>ionity_cycle</b><br/><code>/api/cycle</code><span class="hint">Unified 1–9 cyclic segment (10→1, 0=() floor, no negatives).</span></div>
-      <div class="tool"><b>ionity_spec</b><br/><code>/ionity.schema.json</code><span class="hint">Full spec: partition, stroke weights, glyph tokens, font URL.</span></div>
-    </div>
-  </section>
-
-  <!-- ================= 5-SET MATRIX ================= -->
+  <!-- 5-SET MATRIX -->
   <section class="block" id="matrix">
-    <h3>4 · Official 5-Set Matrix <span style="color:var(--muted);font-size:11px">(5 · 5 · 5 · 5 · 6 = 26)</span></h3>
-    <div class="sub">Every letter = <code>pos,set.</code> coordinate + fixed stroke weight; digits use reserved set <code>0,d.</code></div>
+    <h3>5-Set Matrix <span style="color:var(--faint);font-size:11px">(5 · 5 · 5 · 5 · 6 = 26)</span></h3>
+    <div class="sub">Each letter: <code>pos,set.</code> coordinate plus a fixed stroke weight. Digits use <code>0,d.</code></div>
     <div class="setgrid" id="setsBox"></div>
   </section>
 
-  <!-- ================= GLYPH GRID ================= -->
+  <!-- GLYPHS -->
   <section class="block">
-    <h3>5 · Official Glyph Grid — SPLITZ v0.5</h3>
-    <div class="sub">Click any glyph to insert it into the playground above.</div>
-    <div id="glyphGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px"></div>
+    <h3>Glyph Grid — SPLITZ v0.5</h3>
+    <div class="sub">Tap any glyph to insert it into the playground.</div>
+    <div class="glyphgrid" id="glyphGrid"></div>
   </section>
 
-  <!-- ================= WIKI PREVIEW ================= -->
+  <!-- MCP / ecosystem (semi-hidden) -->
+  <section class="block" id="mcp">
+    <h3>Ecosystem &amp; MCP <span style="color:var(--faint);font-size:11px">(for agents)</span></h3>
+    <div class="sub">Manifests: <a href="./ionity.mcp.json">ionity.mcp.json</a> <a href="./ionity.schema.json">ionity.schema.json</a> <a href="./.well-known/mcp.json">.well-known/mcp.json</a></div>
+    <div class="tools">
+      <div class="tool"><b>ionity_segments</b><br/><code>/api/segments</code><span class="hint">Encode/decode 5-set coordinates + stroke weights.</span></div>
+      <div class="tool"><b>ionity_encode</b><br/><code>/api/encode</code><span class="hint">Plain text → Text-Stencil, PUA, 1–9 cycle.</span></div>
+      <div class="tool"><b>ionity_decode</b><br/><code>/api/decode</code><span class="hint">Stencil, PUA or segments → plain text.</span></div>
+      <div class="tool"><b>ionity_cycle</b><br/><code>/api/cycle</code><span class="hint">Unified 1–9 cyclic value.</span></div>
+      <div class="tool"><b>ionity_spec</b><br/><code>/ionity.schema.json</code><span class="hint">Spec, partition, weights, font URL.</span></div>
+    </div>
+  </section>
+
+  <!-- WIKI -->
   <section class="block" id="wiki">
-    <h3>6 · IONITY Wiki — SPLITZ Documentation</h3>
-    <div class="sub">Complete pages live at <a href="./wiki/" style="color:var(--accent2)">text.ionity.co.za/wiki/</a></div>
+    <h3>Wiki</h3>
+    <div class="sub">Documentation at <a href="./wiki/">text.ionity.co.za/wiki/</a></div>
     <div class="wiki">
-      <a class="wcard" href="./wiki/"><h4>📘 Wiki Home</h4><p>Protocol overview, axioms (contact-point only, zero floor, 1–9 cyclic), and navigation to every section.</p><span class="tag">START HERE</span></a>
-      <a class="wcard" href="./wiki/#matrix"><h4>🔢 5-Set Matrix &amp; Weights</h4><p>All 26 letters in the 5-5-5-5-6 partition with stroke weights and <code>pos,set.</code> coordinates.</p><span class="tag">POLICY-986aed</span></a>
-      <a class="wcard" href="./wiki/#glyphs"><h4>✍️ Glyph Reference</h4><p>Every stencil token: <code>/-\\</code> A, <code>|3</code> B, <code>/\\</code> C, <code>|)</code> D, <code>()</code> 0, <code>/ɔ</code> 6, <code>c/</code> 9, <code>-X_</code> 8.</p><span class="tag">STENCIL</span></a>
-      <a class="wcard" href="./wiki/#mcp"><h4>⚡ MCP &amp; API</h4><p>Streamable HTTP MCP endpoint, tool schemas, JSON-RPC examples and discovery <code>.well-known</code>.</p><span class="tag">MCP</span></a>
-      <a class="wcard" href="./wiki/IONITY-POLICY-986aed-POC.md"><h4>📄 POLICY-986aed POC</h4><p>Formal timestamped specification with verified encodings (DI, ALPHA, IONITY GLOBAL).</p><span class="tag">MARKDOWN</span></a>
-      <a class="wcard" href="./wiki/#shell"><h4>🖥 Shell Dialect</h4><p>Terminal-ready Text-Stencil rules and PUA mapping for ANSI/console environments.</p><span class="tag">ANSI</span></a>
+      <a class="wcard" href="./wiki/"><h4>Wiki Home</h4><p>Protocol axioms: contact-point stencil, zero floor, 1–9 cycle, 5-set addressing.</p></a>
+      <a class="wcard" href="./wiki/#glyphs"><h4>Glyph Reference</h4><p>Every stencil token: <code>/-\</code> A, <code>|3</code> B, <code>()</code> 0, <code>/ɔ</code> 6, <code>c/</code> 9.</p></a>
+      <a class="wcard" href="./wiki/#mcp"><h4>MCP &amp; API</h4><p>Streamable HTTP endpoint, tool schemas and discovery.</p></a>
+      <a class="wcard" href="./wiki/IONITY-POLICY-986aed-POC.md"><h4>POLICY-986aed POC</h4><p>Formal timestamped specification with verified encodings.</p></a>
     </div>
   </section>
+</main>
 
-  <footer>
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-      <img src="https://index.ionity.co.za/assets/official/ionity-node-mark-transparent.svg" alt="" style="height:30px"/>
-      <div><b style="color:#fff;letter-spacing:.18em">IONITY OFFICIAL</b> · Ionity Global (Pty) Ltd · POLICY 986 AED · Johan Wilhelm van Antwerp</div>
-    </div>
-    <div><a href="./wiki/">Wiki</a> · <a href="./unified-icon-pack/">Icon Pack</a> · <a href="./ionity.mcp.json">MCP</a> · <a href="./packs/SPLITZ-v0.5.ttf">Font</a> · <a href="https://index.ionity.co.za/assets/official/">Official Brand Assets</a> · <a href="https://ionity.co.za/">ionity.co.za</a></div>
-  </footer>
-</div>
+<footer class="wrap">
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <img src="https://index.ionity.co.za/assets/official/ionity-node-mark-transparent.svg" alt="" style="height:28px" width="28" height="28" />
+    <div><b style="color:#fff;letter-spacing:.18em">IONITY OFFICIAL</b> · Ionity Global (Pty) Ltd · POLICY 986 AED · <a href="https://www.ionity.co.za/">www.ionity.co.za</a></div>
+  </div>
+  <div>Centurion, Gauteng · <a href="tel:+27646999877">+27 646 999 877</a> · <a href="mailto:ai@ionity.today">ai@ionity.today</a></div>
+</footer>
 
 <script src="./ionity-api.js"></script>
 <script src="./ionity-static.js"></script>
+<script src="./assets/ionity-final.js"></script>
 <script>
-const SETS = ["ABCDE","FGHIJ","KLMNO","PQRST","UVWXYZ"];
-const WEIGHTS = {A:3,B:2,C:2,D:2,E:4,F:3,G:2,H:3,I:3,J:3,K:3,L:2,M:4,N:3,O:2,P:3,Q:3,R:3,S:2,T:2,U:3,V:2,W:4,X:4,Y:3,Z:3};
-const TEXT_STENCIL = {A:"/-\\",B:"|3",C:"/\\",D:"|)",E:"|=",F:"|~",G:"C¬",H:"|-|",I:"'|'",J:"._|",K:"|<",L:"|_",M:"|\\/|",N:"|\\|",O:"()",P:"|>",Q:"(),",R:"|>,",S:"Cɔ",T:"-|-",U:"|_|",V:"\\/",W:"|/\\|",X:",\\'",Y:"V|",Z:"-/-","0":"()","1":"'|","2":"~_","3":"=|","4":"|+|","5":"5","6":"/ɔ","7":"-/","8":"-X_","9":"c/","!":"'!","?":"^?",",":",",".":"·",":":":",";":";","-":"-","+":"+","=":"=","*":"*","/":"/","\\":"\\","^":"^","<":"<",">":">","(":"(",")":")","[":"[","]":"]","{":"{","}":"}","|":"|","_":"_","~":"~","@":"@","#":"#","$":"$","%":"%","&":"&"};
-const REV = Object.fromEntries(Object.entries(TEXT_STENCIL).map(([k,v])=>[v,k]));
-const REV_LONG = Object.entries(TEXT_STENCIL).sort((a,b)=>b[1].length-a[1].length);
-
-function encodeStencil(s){return s.toUpperCase().split(' ').map(w=>[...w].map(c=>TEXT_STENCIL[c]||c).join(' ')).join('   ');}
-function encodeSegments(txt){let wSum=0,parts=[];const out=txt.toUpperCase().split(' ').map(w=>{let o='';for(const ch of w){let f=false;for(let s=0;s<SETS.length;s++){const p=SETS[s].indexOf(ch);if(p>=0){o+=`${p+1},${s+1}.`;wSum+=WEIGHTS[ch];parts.push(`${ch}(${WEIGHTS[ch]})`);f=true;break;}}if(!f&&ch>='0'&&ch<='9'){o+=`0,${ch}.`;wSum+=+ch;parts.push(`${ch}(${ch})`);}}return o;}).filter(Boolean).join(' ');return{out,wSum,wCycle:wSum<=0?0:((wSum-1)%9)+1,parts};}
-function decodeSegments(str){return str.trim().split(/\s+/).map(w=>w.split('.').filter(Boolean).map(tok=>{const m=tok.match(/^(\d+),(\d+)$/);if(!m)return tok;const p=+m[1],s=+m[2];if(p===0)return String(s);return(SETS[s-1]&&SETS[s-1][p-1])?SETS[s-1][p-1]:tok;}).join('')).join(' ');}
-function copyEl(id){navigator.clipboard.writeText(document.getElementById(id).textContent);}
-
+const SETS=["ABCDE","FGHIJ","KLMNO","PQRST","UVWXYZ"];
+const WEIGHTS={A:3,B:2,C:2,D:2,E:4,F:3,G:2,H:3,I:3,J:3,K:3,L:2,M:4,N:3,O:2,P:3,Q:3,R:3,S:2,T:2,U:3,V:2,W:4,X:4,Y:3,Z:3};
+const TEXT_STENCIL={A:"/-\\",B:"|3",C:"/\\",D:"|)",E:"|=",F:"|~",G:"C¬",H:"|-|",I:"'|'",J:"._|",K:"|<",L:"|_",M:"|\\/|",N:"|\\|",O:"()",P:"|>",Q:"(),",R:"|>,",S:"Cɔ",T:"-|-",U:"|_|",V:"\\/",W:"|/\\|",X:",\\'",Y:"V|",Z:"-/-","0":"()","1":"'|","2":"~_","3":"=|","4":"|+|","5":"5","6":"/ɔ","7":"-/","8":"-X_","9":"c/","!":"'!","?":"^?",",":",",".":"·",":":":",";":";","-":"-","+":"+","=":"=","*":"*","/":"/","\\":"\\","^":"^","<":"<",">":">","(":"(",")":")","[":"[","]":"]","{":"{","}":"}","|":"|","_":"_","~":"~","@":"@","#":"#","$":"$","%":"%","&":"&"};
+const REV=Object.fromEntries(Object.entries(TEXT_STENCIL).map(([k,v])=>[v,k]));
+const REV_LONG=Object.entries(TEXT_STENCIL).sort((a,b)=>b[1].length-a[1].length);
+function encStencil(s){return s.toUpperCase().split(' ').map(w=>[...w].map(c=>TEXT_STENCIL[c]||c).join(' ')).join('   ');}
+function encSeg(txt){let wSum=0,parts=[];const out=txt.toUpperCase().split(' ').map(w=>{let o='';for(const ch of w){let f=false;for(let s=0;s<SETS.length;s++){const p=SETS[s].indexOf(ch);if(p>=0){o+=`${p+1},${s+1}.`;wSum+=WEIGHTS[ch];parts.push(`${ch}(${WEIGHTS[ch]})`);f=true;break;}}if(!f&&ch>='0'&&ch<='9'){o+=`0,${ch}.`;wSum+=+ch;parts.push(`${ch}(${ch})`);}}return o;}).filter(Boolean).join(' ');return{out,wSum,wCycle:wSum<=0?0:((wSum-1)%9)+1,parts};}
+function decSeg(str){return str.trim().split(/\s+/).map(w=>w.split('.').filter(Boolean).map(tok=>{const m=tok.match(/^(\d+),(\d+)$/);if(!m)return tok;const p=+m[1],s=+m[2];if(p===0)return String(s);return(SETS[s-1]&&SETS[s-1][p-1])?SETS[s-1][p-1]:tok;}).join('')).join(' ');}
+function decStencil(s){return s.split('   ').map(w=>w.split(' ').filter(Boolean).map(tok=>{if(REV[tok])return REV[tok];let out='',i=0;while(i<tok.length){let hit=false;for(const[c,t]of REV_LONG){if(tok.startsWith(t,i)){out+=c;i+=t.length;hit=true;break;}}if(!hit)out+=tok[i++];}return out;}).join('')).join(' ');}
+function copyText(id){const el=document.getElementById(id);if(el&&navigator.clipboard)navigator.clipboard.writeText(el.textContent);}
 function render(){
   const txt=document.getElementById('src').value;
   document.getElementById('fontOut').textContent=txt;
-  document.getElementById('stencilOut').textContent=encodeStencil(txt);
-  const seg=encodeSegments(txt);
-  document.getElementById('segOut').textContent=`${seg.out}\nWEIGHT SUM: ${seg.wSum} (1–9 cycle: ${seg.wCycle}) | ${seg.parts.slice(0,20).join(' ')}`;
+  document.getElementById('stencilOut').textContent=encStencil(txt);
+  const seg=encSeg(txt);
+  document.getElementById('segOut').textContent=`${seg.out}\nWEIGHT ${seg.wSum} · CYCLE ${seg.wCycle}\n${seg.parts.slice(0,24).join(' ')}`;
   const alpha="ABCDEFGHIJKLMNOPQRSTUVWXYZ";let rs=0,ps=[];
-  for(const ch of txt.toUpperCase()){const ai=alpha.indexOf(ch);if(ai>=0){const s=(ai%9)+1;rs+=s;ps.push(`${ch}:${s}`);}else if(ch>='1'&&ch<='9'){rs+=+ch;ps.push(`${ch}:${ch}`);}else if(ch==='0')ps.push('0:0');}
+  for(const ch of txt.toUpperCase()){const ai=alpha.indexOf(ch);if(ai>=0){const s=(ai%9)+1;rs+=s;ps.push(`${ch}:${s}`);}else if(ch>='1'&&ch<='9'){rs+=+ch;ps.push(`${ch}:${ch}`);}}
   const active=rs<=0?0:((rs-1)%9)+1;
-  document.getElementById('cycleOut').textContent=`ACTIVE SEGMENT: ${active} (of 1..9; 10→1)  |  SUM: ${rs}  |  ${ps.slice(0,26).join('  ')}`;
+  document.getElementById('cycleOut').textContent=`ACTIVE SEGMENT ${active} / 9 · SUM ${rs}\n${ps.slice(0,26).join('  ')}`;
 }
 document.getElementById('src').addEventListener('input',render);
-document.getElementById('segRev').addEventListener('input',e=>document.getElementById('segRevOut').textContent=decodeSegments(e.target.value));
-document.getElementById('segRevOut').textContent=decodeSegments(document.getElementById('segRev').value);
-
-// 5-set matrix
+document.getElementById('segRev').addEventListener('input',e=>document.getElementById('segRevOut').textContent=decSeg(e.target.value));
+document.getElementById('segRevOut').textContent=decSeg(document.getElementById('segRev').value);
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy)));
+document.getElementById('mcpToggle').addEventListener('click',e=>{const p=document.getElementById('mcpPanel');const open=p.hidden;p.hidden=!open;e.currentTarget.setAttribute('aria-expanded',String(open));});
+// 5-set
 const setsBox=document.getElementById('setsBox');
 SETS.forEach((grp,i)=>{const d=document.createElement('div');d.className='setcard';d.innerHTML=`<b>Set ${i+1}</b> <em>(${grp.length})</em><br>`+[...grp].map((ch,j)=>`${j+1},${i+1}. <b>${ch}</b> <em>(${WEIGHTS[ch]})</em>`).join(' · ');setsBox.appendChild(d);});
-
-// Palette
+// palette
 const pal=document.getElementById('palette');
-for(const ch of [..."⁰¹²³⁴⁵⁶⁷⁸⁹⁺ⁿ×÷±≠≤≥«»∞∆°•┌┐└┘─│├┤┬┴┼░▒▓█","\uE060","\uE061","\uE062"]){
-  const b=document.createElement('button');b.className='mini splitz';b.style.fontSize='19px';b.textContent=ch;
+for(const ch of [..."⁰¹²³⁴⁵⁶⁷⁸⁹⁺ⁿ×÷±≠≤≥«»∞∆°•┌┐└┘─│├┤┬┴┼░▒▓█"]){
+  const b=document.createElement('button');b.className='mini splitz';b.style.fontSize='18px';b.textContent=ch;b.setAttribute('aria-label','Insert '+ch);
   b.onclick=()=>{document.getElementById('src').value+=ch;render();};pal.appendChild(b);
 }
-// Glyph grid
+// glyph grid
 const gg=document.getElementById('glyphGrid');
-for(const ch of [..."ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~⁰¹²³⁴⁵⁶⁷⁸⁹⁺ⁿ×÷±≠≤≥«»∞∆°•·─│┌┐└┘├┤┬┴┼█░▒▓","\uE060","\uE061","\uE062"]){
-  const d=document.createElement('div');
-  d.style.cssText="background:#04070c;border:1px solid rgba(0,224,255,.18);border-radius:6px;text-align:center;padding:6px 2px;cursor:pointer;transition:.12s;";
-  d.innerHTML=`<div class="splitz" style="font-size:26px;color:#eaf4ff">${ch}</div><div style="font-size:9px;color:#7f96b3">U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')}</div>`;
-  d.onclick=()=>{document.getElementById('src').value+=ch;render();};
-  gg.appendChild(d);
-}
-async function testMcp(){
-  const el=document.getElementById('mcpOut');
-  try{
-    const r=await fetch('/api/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'initialize',params:{}})});
-    const txt=await r.text();
-    el.textContent=r.ok?txt.slice(0,800):'Endpoint returned '+r.status+' — manifest: ./ionity.mcp.json (static mode)';
-  }catch(e){el.textContent='MCP call note: '+e.message+' — use ./ionity.mcp.json';}
+const glyphs=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ",..."0123456789",..."⁰¹²³⁴⁵⁶⁷⁸⁹×÷±≠≤≥∞∆°"];
+for(const ch of glyphs){
+  const d=document.createElement('button');d.className='glyph';d.type='button';
+  d.innerHTML=`<div class="splitz">${ch}</div><small>U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')}</small>`;
+  d.onclick=()=>{document.getElementById('src').value+=ch;render();};gg.appendChild(d);
 }
 render();
 </script>
