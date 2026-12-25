@@ -1,0 +1,30 @@
+{
+  "name": "ionity-neuromathway-splitz",
+  "version": "0.1.0",
+  "owner": "Ionity Global (Pty) Ltd",
+  "policy_id": "986aed",
+  "license": "License AED 900",
+  "type": "static-neuro-symbolic",
+  "modalities": ["text", "segments", "pua", "cycle"],
+  "intended_use": "Symbolic routing, stroke-weight checksum, 5-set coordinate encoding, RAG chunk ranking for the Ionity SPLITZ protocol.",
+  "out_of_scope": ["PII inference", "medical/legal decisions", "autonomous write actions"],
+  "data": {
+    "training": "De-identified SPLITZ corpus (no PII, hashed access logs separate)",
+    "rag_corpus": "https://text.ionity.co.za/rag_corpus.json",
+    "privacy": "POPIA s71/72 + GDPR Art. 28/33 compliant; de-identified by rotating salted SHA-256"
+  },
+  "metrics": {
+    "deterministic": true,
+    "latency_ms_typical": 0.4,
+    "vram_mb": 0,
+    "confidence_range": [0.55, 1.0]
+  },
+  "distillation": {
+    "method": "SFT with LoRA/QLoRA",
+    "teacher": "LLM rationales over SPLITZ spec",
+    "student": "small open model (optional, Cloud Run free tier)",
+    "separate_logs": true
+  },
+  "human_oversight": "required for write actions",
+  "contact": "ai@ionity.today"
+}
